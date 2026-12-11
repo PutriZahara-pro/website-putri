@@ -1,21 +1,85 @@
+# Moteurs de recherche et robots de citation: autorises.
+# Ils envoient des visiteurs vers le portfolio.
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# Block common scrapers
-User-agent: GPTBot
-Disallow: /
+# ── Robots d'entrainement de modeles: refuses ──────────────────
+# Ils aspirent textes et images pour entrainer des modeles,
+# sans renvoyer de visiteur.
 
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: CCBot
+# Anthropic (anthropic-ai et Claude-Web sont les anciens jetons)
+User-agent: ClaudeBot
 Disallow: /
 
 User-agent: anthropic-ai
 Disallow: /
 
 User-agent: Claude-Web
+Disallow: /
+
+# OpenAI
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+# Google et Apple: jetons d'exclusion d'entrainement.
+# Sans effet sur Google Search ni sur Applebot (referencement).
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# Meta
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+# ByteDance / TikTok
+User-agent: Bytespider
+Disallow: /
+
+# Amazon
+User-agent: Amazonbot
+Disallow: /
+
+# Common Crawl: jeu de donnees repris par la plupart des modeles
+User-agent: CCBot
+Disallow: /
+
+# Divers
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: Omgili
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: YouBot
+Disallow: /
+
+# ── Aspirateurs d'images ───────────────────────────────────────
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Scrapy
 Disallow: /
 
 Sitemap: https://www.putrizahara.com/sitemap.xml
