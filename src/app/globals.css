@@ -174,3 +174,12 @@
     }
   }
 }
+/* Canvas du shader liquid metal servant de fond anime sous le verre Glisse. */
+.lmb-shader canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}

@@ -1,14 +1,64 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { LayoutPreloader } from "@/components/ui/layout-preloader";
-import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
+import { Glass } from "glisse";
+import { LiquidMetalBackdrop } from "@/components/ui/liquid-metal-backdrop";
 import { NavContactButton } from "@/components/ui/nav-contact-button";
 import gsap from "gsap";
 
+
+// Glass, pas Button: Button fige sa lentille et ignore bend/dispersion/depth/zoom.
+const heroGlassStyle = {
+  position:       "relative",
+  width:          200,
+  height:         54,
+  borderRadius:   12,
+  display:        "flex",
+  alignItems:     "center",
+  justifyContent: "center",
+  fontSize:       13,
+  fontWeight:     700,
+  letterSpacing:  "0.22em",
+  textTransform:  "uppercase",
+  color:          "rgba(255,255,255,0.92)",
+  textShadow:     "0 1px 4px rgba(0,0,0,0.6)",
+  whiteSpace:     "nowrap",
+  "--lg-glass-depth":      0.72,
+  "--lg-glass-bend":       2.45,
+  "--lg-glass-dispersion": 2.10,
+  "--lg-glass-zoom":       1.04,
+  "--lg-blur":             "0px",
+} as CSSProperties;
+
+const heroButtonReset: CSSProperties = {
+  background: "none",
+  border:     "none",
+  padding:    0,
+  cursor:     "pointer",
+};
+
+
+/** Vitesse du reflet: le bouton en retrait tourne a un quart, soit 75 % plus lent. */
+const HERO_SHADER_SPEED = 0.5;
+
+/** Le verre Glisse pose sur le shader liquid metal, qui lui sert de fond a refracter. */
+function HeroGlassButton({ label, onClick, active }: { label: string; onClick: () => void; active: boolean }) {
+  return (
+    <button type="button" onClick={onClick} style={heroButtonReset}>
+      <span style={{ position: "relative", display: "block", width: 200, height: 54 }}>
+        <LiquidMetalBackdrop radius={12} speed={active ? HERO_SHADER_SPEED : HERO_SHADER_SPEED * 0.25} />
+        <Glass variant="clear" interactive className="font-mono" style={heroGlassStyle}>
+          {label}
+        </Glass>
+      </span>
+    </button>
+  );
+}
 
 export default function HomeView() {
   const router = useRouter();
@@ -170,7 +220,7 @@ export default function HomeView() {
                   transition: "opacity 0.45s ease",
                 }}
               >
-                <LiquidMetalButton label="Portfolio" active={activeBtn === "portfolio"} onClick={goToPortfolio} />
+                <HeroGlassButton label="Portfolio" onClick={goToPortfolio} active={activeBtn === "portfolio"} />
               </div>
               <div
                 ref={aboutWrapRef}
@@ -181,7 +231,7 @@ export default function HomeView() {
                   transition: "opacity 0.45s ease",
                 }}
               >
-                <LiquidMetalButton label="About Me" active={activeBtn === "about"} onClick={goToAbout} />
+                <HeroGlassButton label="About Me" onClick={goToAbout} active={activeBtn === "about"} />
               </div>
             </div>
           </div>
