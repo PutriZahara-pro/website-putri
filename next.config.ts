@@ -49,12 +49,17 @@ const nextConfig: NextConfig = {
         source: "/images/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          // Refus d'usage pour l'entrainement de modeles. Convention respectee
+          // par une partie des acteurs seulement, en complement de robots.txt.
+          // Pas de noimageindex: les images doivent rester dans Google Images.
+          { key: "X-Robots-Tag", value: "noai, noimageai" },
         ],
       },
       {
         source: "/asset3D/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          { key: "X-Robots-Tag", value: "noai, noimageai" },
         ],
       },
     ];
