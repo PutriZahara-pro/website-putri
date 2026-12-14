@@ -20,7 +20,6 @@ export function LayoutPreloader({ onComplete }: LayoutPreloaderProps) {
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [isVisible, setIsVisible] = useState(true);
-  const [key, setKey] = useState(0);
 
   const addTimer = (fn: () => void, ms: number) => {
     const t = setTimeout(fn, ms);
@@ -149,21 +148,13 @@ export function LayoutPreloader({ onComplete }: LayoutPreloaderProps) {
       killAll();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-
-  const handleRestart = () => {
-    killAll();
-    gsap.set(containerRef.current, { yPercent: 0 });
-    setIsVisible(true);
-    setKey((k) => k + 1);
-  };
+  }, []);
 
   if (!isVisible) return null;
 
   return (
     <div
       ref={containerRef}
-      key={key}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#f0ede8]"
     >
       {/* Noise overlay */}

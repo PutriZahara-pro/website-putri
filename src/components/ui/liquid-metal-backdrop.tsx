@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 /**
  * Le shader liquid metal de l'ancien bouton, reduit a un fond anime: il se
  * glisse derriere un Glass pour lui donner une matiere qui bouge a refracter.
- * Reglages repris tels quels de liquid-metal-button.tsx.
+ * Reglages repris tels quels du bouton d'origine.
  */
 export function LiquidMetalBackdrop({
   radius     = 12,
