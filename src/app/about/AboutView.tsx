@@ -89,7 +89,7 @@ const copy = {
    PAGE
 ═══════════════════════════════════════════════════════════════ */
 
-export default function AboutView({ fontClass }: { fontClass: string }) {
+export default function AboutView() {
   const { lang, toggle } = useLang();
   const { open: openContact } = useContact();
   const c = copy[lang];
@@ -112,7 +112,7 @@ export default function AboutView({ fontClass }: { fontClass: string }) {
   }, []);
 
   return (
-    <main ref={mainRef} className={`ab ${fontClass}`} aria-label={c.aria}>
+    <main ref={mainRef} className="ab" aria-label={c.aria}>
 
       {/* ════════════ MASTHEAD + PHOTO ════════════ */}
       {/* Les deux partagent une hauteur d'ecran: la photo prend ce que la bande laisse,
