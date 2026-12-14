@@ -22,6 +22,11 @@ const rateLimitMap = new Map<string, { count: number; ts: number }>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Drop expired entries, otherwise every IP ever seen stays in memory for the
+  // life of the server process.
+  for (const [key, seen] of rateLimitMap) {
+    if (now - seen.ts > 60_000) rateLimitMap.delete(key);
+  }
   const entry = rateLimitMap.get(ip);
   if (!entry || now - entry.ts > 60_000) {
     rateLimitMap.set(ip, { count: 1, ts: now });
@@ -45,7 +50,10 @@ export async function POST(req: NextRequest) {
   const { name, email, message, token, _hp } = body;
 
   // Honeypot — silently succeed for bots, drop the request
-  if (_hp) return NextResponse.json({ ok: true });
+  if (_hp) {
+    console.error("Honeypot filled — message dropped");
+    return NextResponse.json({ ok: true });
+  }
 
   // Type + length + format validation
   if (
@@ -78,17 +86,24 @@ export async function POST(req: NextRequest) {
     console.error("Turnstile: token missing or empty");
     return NextResponse.json({ error: "captcha_required" }, { status: 400 });
   }
-  const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      secret:   process.env.TURNSTILE_SECRET,
-      response: token,
-      remoteip: ip,
-    }),
-  });
-  const cfResult = await verify.json();
-  if (!cfResult.success) {
+  let captchaOk = false;
+  try {
+    const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        secret:   process.env.TURNSTILE_SECRET,
+        response: token,
+        remoteip: ip,
+      }),
+    });
+    captchaOk = (await verify.json()).success === true;
+  } catch (e) {
+    // Cloudflare down or answering HTML: fail closed, but leave a trace so the
+    // lost messages are visible in the logs.
+    console.error("Turnstile unreachable:", e);
+  }
+  if (!captchaOk) {
     return NextResponse.json({ error: "captcha_failed" }, { status: 400 });
   }
 

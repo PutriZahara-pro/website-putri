@@ -95,7 +95,10 @@ export function LayoutPreloader({ onComplete }: LayoutPreloaderProps) {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadySeen = sessionStorage.getItem("preloaderSeen") === "1";
+    // Reading storage throws when the browser blocks it (Safari, "block all
+    // cookies"). Unguarded, the overlay would stay and hide the whole page.
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem("preloaderSeen") === "1"; } catch {}
     if (reduced || alreadySeen) {
       finish();
       return;

@@ -2680,7 +2680,9 @@ export default function Portfolio() {
   useEffect(() => {
     try {
       const f = sessionStorage.getItem("portfolio_filter");
-      if (f) setActiveFilter(f);
+      // Only restore a filter that still exists: a renamed one would match no
+      // project and leave the visitor on an empty portfolio.
+      if (f && (FILTERS as readonly string[]).includes(f)) setActiveFilter(f);
       const i = sessionStorage.getItem("portfolio_idx");
       if (i !== null) {
         const num = parseInt(i, 10);
