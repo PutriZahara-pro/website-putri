@@ -2801,8 +2801,12 @@ export default function Portfolio() {
     const id = window.setTimeout(() => setWarmIdx(activeIdx), 400);
     return () => window.clearTimeout(id);
   }, [activeIdx]);
+  // Only the first image: it is the one shown on open, and the rest load while
+  // the visitor looks at it. Warming a whole project cost up to 4.6 MB, spent
+  // again for every project scrolled past on a phone.
   const warmImages = (warmIdx !== null ? filteredProjects[warmIdx]?.images ?? [] : [])
-    .filter((src) => !src.endsWith(".webm"));
+    .filter((src) => !src.endsWith(".webm"))
+    .slice(0, 1);
 
   return (
     <>

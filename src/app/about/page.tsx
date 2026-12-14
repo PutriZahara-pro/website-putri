@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import { Reenie_Beanie } from "next/font/google";
 import AboutView from "./AboutView";
-
-// Ballpoint handwriting for the collage annotations
-const hand = Reenie_Beanie({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-hand",
-});
 
 export const metadata: Metadata = {
   title: "About — Putri Zahara, Concept Artist & Illustrator",
@@ -16,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutView fontClass={hand.variable} />;
+  return <AboutView />;
 }
